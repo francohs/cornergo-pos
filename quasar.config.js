@@ -8,10 +8,10 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
 
-const { configure } = require('quasar/wrappers')
-const path = require('path')
+import { defineConfig } from '@quasar/app-vite'
+import path from 'node:path'
 
-module.exports = configure(function (ctx) {
+export default defineConfig(function (ctx) {
   return {
     // https://v2.quasar.dev/quasar-cli/prefetch-feature
     // preFetch: true,
@@ -43,7 +43,7 @@ module.exports = configure(function (ctx) {
     build: {
       target: {
         browser: ['es2019', 'edge88', 'firefox78', 'chrome87', 'safari13.1'],
-        node: 'node16'
+        node: 'node22'
       },
 
       vueRouterMode: 'history', // available values: 'hash', 'history'
@@ -62,14 +62,16 @@ module.exports = configure(function (ctx) {
       // polyfillModulePreload: true,
       // distDir
 
-      extendViteConf(viteConf) {
-        viteConf.resolve.alias = {
-          ...viteConf.resolve.alias,
-
-          stores: path.resolve(__dirname, './src/stores'),
-          router: path.resolve(__dirname, './src/router'),
-          tools: path.resolve(__dirname, './src/tools')
-        }
+      alias: {
+        assets: path.resolve(import.meta.dirname, 'src/assets'),
+        src: path.resolve(import.meta.dirname, 'src'),
+        boot: path.resolve(import.meta.dirname, 'src/boot'),
+        components: path.resolve(import.meta.dirname, 'src/components'),
+        pages: path.resolve(import.meta.dirname, 'src/pages'),
+        layouts: path.resolve(import.meta.dirname, 'src/layouts'),
+        stores: path.resolve(import.meta.dirname, 'src/stores'),
+        router: path.resolve(import.meta.dirname, 'src/router'),
+        tools: path.resolve(import.meta.dirname, 'src/tools')
       }
       // viteVuePluginOptions: {},
 
@@ -192,6 +194,7 @@ module.exports = configure(function (ctx) {
 
         appId: 'cornergo-pos',
         productName: 'CornerGO POS',
+        linux: { target: 'AppImage' },
         publish: {
           provider: 'github',
           repo: 'cornergo-pos',

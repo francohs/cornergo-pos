@@ -1,5 +1,5 @@
 import escpos from 'escpos'
-import escposUSB from 'escpos-usb'
+import escposUSB from '@node-escpos/usb-adapter'
 import moment from 'moment'
 import formatter from 'src/tools/formatter'
 import { getDeviceList } from 'usb'
@@ -270,7 +270,13 @@ function printDte(event, dte, voucher) {
     printer.align('ct')
     printer.feed(1)
 
-    escpos.Image.load(dte.pdf417, function (image) {
+    const barcode = Buffer.from(dte.pdf417.replace(/^data:image\/png;base64,/, ''), 'base64')
+    escpos.Image.load(barcode, 'png', function (image) {
+      if (image instanceof Error) {
+        device.close()
+        console.error('Could not decode receipt barcode', image.message)
+        return
+      }
       printer.image(image).then(() => {
         printer.feed(1)
         printer.text('Timbre Electrónico S.I.I')

@@ -1,4 +1,4 @@
-import { store } from 'quasar/wrappers'
+import { defineStore as store } from '@quasar/app-vite'
 import { createPinia } from 'pinia'
 
 /*

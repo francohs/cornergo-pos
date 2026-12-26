@@ -10,8 +10,8 @@ export const useAuth = defineStore({
       username: '',
       password: ''
     },
-    user: process.env.DEV ? LocalStorage.getItem('user') : null,
-    token: process.env.DEV ? LocalStorage.getItem('token') : null,
+    user: import.meta.env.QUASAR_DEV ? LocalStorage.getItem('user') : null,
+    token: import.meta.env.QUASAR_DEV ? LocalStorage.getItem('token') : null,
     loading: false
   }),
 
@@ -33,7 +33,7 @@ export const useAuth = defineStore({
         this.user = data.user
         this.token = data.token
 
-        if (process.env.DEV) {
+        if (import.meta.env.QUASAR_DEV) {
           LocalStorage.set('user', this.user)
           LocalStorage.set('token', this.token)
         }
@@ -49,7 +49,7 @@ export const useAuth = defineStore({
       this.user = null
       this.token = null
 
-      if (process.env.DEV) {
+      if (import.meta.env.QUASAR_DEV) {
         LocalStorage.remove('username')
         LocalStorage.remove('token')
       }

@@ -1,0 +1,24 @@
+{
+  "name": "quasar-electron-app",
+  "version": "1.0.0",
+  "description": "Quasar Electron Folder",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "escpos": "^3.0.0-alpha.6",
+    "usb": "^2.9.0",
+    "transbank-pos-sdk": "^4.0.0",
+    "@node-escpos/usb-adapter": "0.3.1"
+  },
+  "overrides": {
+    "get-pixels": "npm:@cronvel/get-pixels@3.4.1",
+    "semver@7": "^7.8.6",
+    "minimatch@>=7": "^11.0.8",
+    "tar": "^8.0.2"
+  }
+}

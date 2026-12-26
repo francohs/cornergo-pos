@@ -1,4 +1,4 @@
-import { route } from 'quasar/wrappers'
+import { defineRouter as route } from '@quasar/app-vite'
 import {
   createMemoryHistory,
   createRouter,
@@ -11,9 +11,9 @@ import { useCashMoves } from 'stores/cashmoves'
 import Notify from 'tools/notify'
 
 export default route(function (/* { store, ssrContext } */) {
-  const createHistory = process.env.SERVER
+  const createHistory = import.meta.env.QUASAR_SERVER
     ? createMemoryHistory
-    : process.env.VUE_ROUTER_MODE === 'history'
+    : import.meta.env.QUASAR_VUE_ROUTER_MODE === 'history'
     ? createWebHistory
     : createWebHashHistory
 
@@ -21,7 +21,7 @@ export default route(function (/* { store, ssrContext } */) {
     scrollBehavior: () => ({ left: 0, top: 0 }),
     routes,
     history: createHistory(
-      process.env.MODE === 'ssr' ? void 0 : process.env.VUE_ROUTER_BASE
+      import.meta.env.QUASAR_MODE === 'ssr' ? void 0 : import.meta.env.QUASAR_VUE_ROUTER_BASE
     )
   })
 

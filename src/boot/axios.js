@@ -1,11 +1,11 @@
 import axios from 'axios'
 import { LocalStorage } from 'quasar'
 import notify from 'tools/notify'
-import { boot } from 'quasar/wrappers'
+import { defineBoot as boot } from '@quasar/app-vite'
 import { useAuth } from '../stores/auth'
 
 let baseURL = 'http://localhost:3015'
-if (process.env.NODE_ENV == 'production') {
+if (import.meta.env.QUASAR_PROD) {
   baseURL = 'https://cornergo-api.herokuapp.com'
 }
 const api = axios.create({ baseURL })

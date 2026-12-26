@@ -27,3 +27,13 @@ yarn-error.log*
 *.ntvs*
 *.njsproj
 *.sln
+
+# Local credentials and tax documents
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.xml

@@ -1,15 +1,19 @@
 import { app, BrowserWindow, nativeTheme, ipcMain, dialog } from 'electron'
-import { autoUpdater } from 'electron-updater'
+import updater from 'electron-updater'
+import { unlinkSync } from 'node:fs'
+import { registerQuasarRuntime, resolveElectronAssetsPath } from '#q-app/electron/main'
 import path from 'path'
 import os from 'os'
 import printer from './printer.js'
 import transbank from './transbank.js'
 import { usb } from 'usb'
 
+const { autoUpdater } = updater
+
 // needed in case process is undefined under Linux
 const platform = process.platform || os.platform()
 
-const mac = os.networkInterfaces().Ethernet.find(n => n.family == 'IPv4').mac
+const mac = os.networkInterfaces().Ethernet?.find(n => n.family == 'IPv4')?.mac
 
 if (!['60:a4:4c:62:34:15', 'a8:5e:45:ce:96:8b'].includes(mac)) {
   dialog.showErrorBox(
@@ -21,7 +25,7 @@ if (!['60:a4:4c:62:34:15', 'a8:5e:45:ce:96:8b'].includes(mac)) {
 
 try {
   if (platform === 'win32' && nativeTheme.shouldUseDarkColors === true) {
-    require('fs').unlinkSync(
+    unlinkSync(
       path.join(app.getPath('userData'), 'DevTools Extensions')
     )
   }
@@ -31,14 +35,14 @@ let mainWindow
 
 function createWindow() {
   mainWindow = new BrowserWindow({
-    icon: path.resolve(__dirname, 'icons/icon.png'), // tray icon
+    icon: resolveElectronAssetsPath('icons/icon.png'),
     width: 1400,
     height: 800,
     useContentSize: true,
     webPreferences: {
       contextIsolation: true,
-      nodeIntegration: true,
-      preload: path.resolve(__dirname, process.env.QUASAR_ELECTRON_PRELOAD)
+      nodeIntegration: false,
+      preload: path.join(import.meta.dirname, 'electron-preload.cjs')
     },
     show: false
   })
@@ -57,7 +61,8 @@ function createWindow() {
     mainWindow.setTitle(`CornerGO POS v${app.getVersion()}`)
   })
 
-  mainWindow.loadURL(process.env.APP_URL)
+  if (import.meta.env.QUASAR_DEV) mainWindow.loadURL(import.meta.env.QUASAR_APP_URL)
+  else mainWindow.loadFile('index.html')
 
   // if (process.env.DEBUGGING) {
   //   // if on DEV or Production with debug enabled
@@ -76,7 +81,10 @@ function createWindow() {
   })
 }
 
-app.whenReady().then(createWindow)
+app.whenReady().then(() => {
+  registerQuasarRuntime()
+  createWindow()
+})
 
 app.on('window-all-closed', () => {
   if (platform !== 'darwin') {

@@ -1,25 +1,24 @@
 # Quasar App (cornergo-pos)
 
-A Quasar Project
+Use Node.js 22.24+ (22.x) or 24.x.
 
 ## Install the dependencies
 
 ```bash
-yarn
-# or
-npm install
+npm ci
+npm ci --prefix src-electron
 ```
 
 ### Start the app in development mode (hot-code reloading, error reporting, etc.)
 
 ```bash
-quasar dev
+npm run elec
 ```
 
 ### Build the app for production
 
 ```bash
-quasar build
+npm run build
 ```
 
 ### Customize the configuration
