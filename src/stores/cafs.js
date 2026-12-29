@@ -1,9 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from 'boot/axios'
 
-export const useCafs = defineStore({
-  id: 'cafs',
-
+export const useCafs = defineStore('cafs', {
   state: () => ({
     currentNumber: null
   }),

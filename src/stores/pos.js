@@ -4,9 +4,7 @@ import { api } from 'boot/axios'
 import { Notify } from 'quasar'
 import notify from 'tools/notify'
 
-export const usePos = defineStore({
-  id: 'pos',
-
+export const usePos = defineStore('pos', {
   state: () => ({
     dteType: 'Boleta Electronica',
     payType: 'Efectivo',

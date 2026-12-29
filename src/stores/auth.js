@@ -2,9 +2,7 @@ import { defineStore } from 'pinia'
 import { LocalStorage } from 'quasar'
 import { api, addBererToken } from 'src/boot/axios'
 
-export const useAuth = defineStore({
-  id: 'auth',
-
+export const useAuth = defineStore('auth', {
   state: () => ({
     credentials: {
       username: '',

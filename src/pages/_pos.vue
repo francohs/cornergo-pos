@@ -8,7 +8,9 @@ import { useVouchers } from 'stores/vouchers'
 import { ref, nextTick, provide, watchEffect, watch, onMounted } from 'vue'
 import formatter from 'tools/formatter'
 import notify from 'tools/notify'
-import generateBarcode from 'pdf417'
+import pdf417 from 'pdf417'
+
+const generateBarcode = pdf417.default || pdf417
 
 const pos = usePos()
 provide(pos.$id, pos)

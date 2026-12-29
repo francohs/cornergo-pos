@@ -4,9 +4,7 @@ import { useEmittedDtes } from 'stores/emitteddtes'
 import { api } from 'boot/axios'
 import moment from 'moment'
 
-export const useCashMoves = defineStore({
-  id: 'cashMoves',
-
+export const useCashMoves = defineStore('cashMoves', {
   state: () => ({
     ...baseState()
   }),
